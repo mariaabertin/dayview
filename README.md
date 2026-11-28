@@ -169,17 +169,6 @@ Todos os erros voltam no mesmo formato (*ProblemDetails*), com mensagem em portu
 - Cada pessoa **só vê os próprios dados**.
 - Só guardamos nome ou apelido, e-mail e senha (LGPD).
 
----
-
-## Simplificações (para explicar na apresentação)
-
-Para o projeto ficar simples, algumas escolhas foram feitas de propósito:
-
-- **Criação das tabelas:** usamos `EnsureCreated`, que cria as tabelas ao iniciar a API. Num projeto de produção o ideal seria usar *migrations* do EF Core.
-- **Logout:** o navegador apaga o token; o token também vence sozinho em 60 minutos. Não há "lista negra" de tokens no servidor.
-- **Chave do token (JWT):** a que está no `appsettings.json` é só para estudo. Em um sistema real ela ficaria em variável de ambiente.
-- **Token no navegador:** fica no `localStorage`, o que é simples e suficiente para este projeto.
-- **Senha do banco:** `dayview123`, definida no `docker-compose.yml` e no `appsettings.json` (só para uso local).
 
 ---
 
@@ -187,7 +176,7 @@ Para o projeto ficar simples, algumas escolhas foram feitas de propósito:
 
 | Problema | O que fazer |
 |---|---|
-| `Banco ainda não está pronto...` no terminal | Normal nos primeiros segundos. Se não passar, confira se o Docker Desktop está aberto e rode `docker compose up -d`. |
+| `Banco ainda não está pronto` no terminal | Normal nos primeiros segundos. Se não passar, confira se o Docker Desktop está aberto e rode `docker compose up -d`. |
 | `address already in use` na porta 5000 | Outro programa usa a porta. Feche-o ou mude `applicationUrl` em `src/DayView.Api/Properties/launchSettings.json` (e `UrlSite` no `appsettings.json`). |
 | `docker compose` não é reconhecido | Atualize o Docker Desktop (ou tente `docker-compose up -d`). |
 | A tela abre mas dá "Não foi possível conectar" | A API não está rodando. Rode o passo 2 de novo. |
