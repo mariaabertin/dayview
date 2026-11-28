@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day View</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ===== TELA DE ENTRADA (login, cadastro, esqueci a senha) ===== -->
+  <div id="auth">
+    <div class="cartao-auth">
+      <h1>☕ Day View</h1>
+      <p class="sub">Seu planejador aconchegante</p>
+
+      <form id="formLogin">
+        <h2>Entrar</h2>
+        <label>E-mail <input name="email" type="email" required maxlength="60" autocomplete="email"></label>
+        <label>Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Entrar</button>
+        <p class="links">
+          <a href="#" data-ir="formCadastro">Criar conta</a> ·
+          <a href="#" data-ir="formEsqueci">Esqueci minha senha</a>
+        </p>
+      </form>
+
+      <form id="formCadastro" class="oculto">
+        <h2>Criar conta</h2>
+        <label>Nome ou apelido <input name="nome" required minlength="2" maxlength="30" autocomplete="nickname"></label>
+        <label>E-mail <input name="email" type="email" required maxlength="60" autocomplete="email"></label>
+        <label>Senha <input name="senha" type="password" required autocomplete="new-password"></label>
+        <label>Confirme a senha <input name="confirmacao" type="password" required autocomplete="new-password"></label>
+        <p class="dica">A senha precisa ter 8 ou mais caracteres, com letra maiúscula, minúscula e número.</p>
+        <p class="dica">Guardamos só seu nome, e-mail e senha (protegida). Se você for menor de idade, peça para um responsável acompanhar o cadastro.</p>
+        <button type="submit">Criar conta</button>
+        <p class="links"><a href="#" data-ir="formLogin">Já tenho conta</a></p>
+      </form>
+
+      <form id="formEsqueci" class="oculto">
+        <h2>Esqueci minha senha</h2>
+        <p class="dica">Digite seu e-mail e enviaremos um link para criar uma nova senha.</p>
+        <label>E-mail <input name="email" type="email" required maxlength="60"></label>
+        <button type="submit">Enviar link</button>
+        <p class="links"><a href="#" data-ir="formLogin">Voltar</a></p>
+      </form>
+
+      <form id="formRedefinir" class="oculto">
+        <h2>Criar nova senha</h2>
+        <input name="email" type="hidden">
+        <input name="token" type="hidden">
+        <label>Nova senha <input name="senha" type="password" required autocomplete="new-password"></label>
+        <label>Confirme a nova senha <input name="confirmacao" type="password" required autocomplete="new-password"></label>
+        <p class="dica">8 ou mais caracteres, com letra maiúscula, minúscula e número.</p>
+        <button type="submit">Salvar nova senha</button>
+        <p class="links"><a href="#" data-ir="formLogin">Voltar</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== SISTEMA (depois do login) ===== -->
+  <div id="app" class="oculto">
+
+    <!-- Menu lateral esquerdo com os quadros (RN16) -->
+    <aside id="menu">
+      <div class="logo">☕ Day View</div>
+      <button id="btnLista" class="item-menu">📋 Minha lista</button>
+      <h3>Meus quadros</h3>
+      <ul id="listaQuadros"></ul>
+      <button id="btnNovoQuadro" class="novo">+ Novo quadro</button>
+    </aside>
+
+    <main>
+      <header>
+        <h2 id="titulo"></h2>
+        <div class="usuario">
+          <button id="btnPerfil" class="sec">👤 <span id="nomeUsuario"></span></button>
+          <button id="btnSair" class="sec">Sair</button>
+        </div>
+      </header>
+
+      <!-- Tela 1: lista de atividades -->
+      <section id="telaLista">
+        <form id="formAtividade" class="barra">
+          <input id="novoTitulo" placeholder="O que você precisa fazer?" maxlength="100" required>
+          <select id="novoQuadro" title="Quadro da atividade"></select>
+          <button type="submit">Adicionar</button>
+        </form>
+        <div class="filtro">
+          <label>Mostrar:
+            <select id="filtroQuadro"></select>
+          </label>
+        </div>
+        <ul id="atividades" class="lista-atividades"></ul>
+      </section>
+
+      <!-- Tela 2: quadro Kanban -->
+      <section id="telaKanban" class="oculto">
+        <div class="barra">
+          <button id="btnProgresso" class="sec">📊 Ver progresso</button>
+        </div>
+        <div id="progresso" class="oculto"></div>
+        <div id="colunas" class="colunas"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal"></dialog>
+  <div id="aviso" class="oculto"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

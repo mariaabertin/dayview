@@ -1,0 +1,19 @@
+# Banco de dados PostgreSQL do Day View.
+# Para ligar:    docker compose up -d
+# Para desligar: docker compose down   (os dados ficam guardados)
+services:
+  db:
+    image: postgres:16
+    container_name: dayview-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dayview
+      POSTGRES_PASSWORD: dayview123
+      POSTGRES_DB: dayview
+    ports:
+      - "5432:5432"
+    volumes:
+      - dayview-dados:/var/lib/postgresql/data
+
+volumes:
+  dayview-dados:
