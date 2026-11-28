@@ -1,0 +1,13 @@
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/bin/Debug/net10.0/DayView.Domain.deps.json
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/bin/Debug/net10.0/DayView.Domain.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/bin/Debug/net10.0/DayView.Domain.pdb
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.AssemblyInfoInputs.cache
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.AssemblyInfo.cs
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.csproj.CoreCompileInputs.cache
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.sourcelink.json
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/refint/DayView.Domain.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView.Domain.pdb
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/ref/DayView.Domain.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Domain/obj/Debug/net10.0/DayView..FBF458D8.Up2Date

@@ -1,0 +1,16 @@
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/bin/Debug/net10.0/DayView.Application.deps.json
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/bin/Debug/net10.0/DayView.Application.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/bin/Debug/net10.0/DayView.Application.pdb
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/bin/Debug/net10.0/DayView.Domain.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/bin/Debug/net10.0/DayView.Domain.pdb
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.csproj.AssemblyReference.cache
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.AssemblyInfoInputs.cache
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.AssemblyInfo.cs
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.csproj.CoreCompileInputs.cache
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.sourcelink.json
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView..E28FC124.Up2Date
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/refint/DayView.Application.dll
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/DayView.Application.pdb
+/Users/mariabertin/Desktop/backend/dayview/src/DayView.Application/obj/Debug/net10.0/ref/DayView.Application.dll

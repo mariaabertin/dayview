@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DayView.Api</name>
+    </assembly>
+    <members>
+        <member name="T:DayView.Api.Controllers.AtividadesController">
+            <summary>Atividades do usuário: lista e Kanban (UC3 e UC5).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.Listar(System.Nullable{System.Guid})">
+            <summary>Lista as atividades (UC3.1). Use quadroId para ver só as de um quadro.</summary>
+            <remarks>Cada atividade vem com a cor da coluna atual (corTexto), usada no texto da lista.</remarks>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.Obter(System.Guid)">
+            <summary>Busca uma atividade pelo id.</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.Criar(DayView.Application.Dtos.CriarAtividadeRequest)">
+            <summary>Cria uma atividade (UC3.2). Ela entra na coluna "A Fazer" do quadro.</summary>
+            <remarks>Se quadroId não for enviado, usa o quadro padrão (o mais antigo).</remarks>
+            <response code="400">Título vazio ou com mais de 100 caracteres.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.AlterarTitulo(System.Guid,DayView.Application.Dtos.AlterarAtividadeRequest)">
+            <summary>Altera o título da atividade (UC3.3).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.Excluir(System.Guid)">
+            <summary>Exclui a atividade da lista e do Kanban (UC3.4).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.Mover(System.Guid,DayView.Application.Dtos.MoverAtividadeRequest)">
+            <summary>Move a atividade para outra coluna (UC5.2).</summary>
+            <remarks>Colunas: 0 = A Fazer, 1 = Iniciado, 2 = Revisão, 3 = Aguardo, 4 = Feito.</remarks>
+        </member>
+        <member name="M:DayView.Api.Controllers.AtividadesController.Detalhar(System.Guid,DayView.Application.Dtos.DetalhesAtividadeRequest)">
+            <summary>Registra data de início, data de fim e observações (UC5.3).</summary>
+            <remarks>Datas no formato aaaa-mm-dd. A data de fim não pode ser antes da data de início.</remarks>
+        </member>
+        <member name="T:DayView.Api.Controllers.AuthController">
+            <summary>Cadastro, login e redefinição de senha (UC1).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.AuthController.Cadastro(DayView.Application.Dtos.CadastroRequest)">
+            <summary>Cria uma conta nova (UC1.1). Também cria o quadro padrão "Meu Quadro".</summary>
+            <response code="201">Conta criada.</response>
+            <response code="400">Dados inválidos (e-mail, nome ou senha fora do padrão).</response>
+            <response code="409">E-mail já cadastrado.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.AuthController.Login(DayView.Application.Dtos.LoginRequest)">
+            <summary>Entra no sistema com e-mail e senha (UC1.2) e devolve o token JWT.</summary>
+            <remarks>Após 5 senhas erradas seguidas, o login fica bloqueado por 5 minutos (e +5 a cada nova série).</remarks>
+            <response code="200">Login feito. Use o token no botão Authorize.</response>
+            <response code="401">E-mail ou senha incorretos.</response>
+            <response code="429">Login bloqueado temporariamente.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.AuthController.EsqueciSenha(DayView.Application.Dtos.EsqueciSenhaRequest)">
+            <summary>Pede o e-mail com o link para criar uma nova senha (UC1.3).</summary>
+            <remarks>Por segurança, a resposta é a mesma exista ou não o e-mail. O link vale 30 minutos.</remarks>
+            <response code="200">Pedido registrado.</response>
+            <response code="400">E-mail inválido ou novo pedido feito antes de 5 minutos.</response>
+            <response code="503">Não foi possível enviar o e-mail.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.AuthController.RedefinirSenha(DayView.Application.Dtos.RedefinirSenhaRequest)">
+            <summary>Define a nova senha usando o código recebido por e-mail (UC1.3).</summary>
+            <response code="200">Senha alterada.</response>
+            <response code="400">Link inválido ou expirado, ou senha fora do padrão.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.AuthController.Logout">
+            <summary>Encerra a sessão (UC1.4).</summary>
+            <remarks>O token é apagado pelo navegador; ele expira sozinho em 60 minutos.</remarks>
+            <response code="204">Sessão encerrada.</response>
+        </member>
+        <member name="T:DayView.Api.Controllers.QuadrosController">
+            <summary>Quadros Kanban do usuário (UC4 e UC5).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.QuadrosController.Listar">
+            <summary>Lista os quadros do usuário (UC4.1), do mais antigo para o mais novo.</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.QuadrosController.ObterKanban(System.Guid)">
+            <summary>Mostra um quadro com as 5 colunas e suas atividades (UC5.1).</summary>
+            <response code="404">Quadro não existe ou é de outro usuário.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.QuadrosController.Progresso(System.Guid)">
+            <summary>Resumo do progresso do quadro: atividades por coluna e % concluído (UC5.4).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.QuadrosController.Criar(DayView.Application.Dtos.QuadroRequest)">
+            <summary>Cria um quadro novo (UC4.2). O nome não pode se repetir.</summary>
+            <response code="409">Já existe um quadro com esse nome.</response>
+        </member>
+        <member name="M:DayView.Api.Controllers.QuadrosController.Renomear(System.Guid,DayView.Application.Dtos.QuadroRequest)">
+            <summary>Renomeia um quadro (UC4.3).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.QuadrosController.Excluir(System.Guid)">
+            <summary>Exclui um quadro e todas as suas atividades (UC4.4). O último quadro não pode ser excluído.</summary>
+        </member>
+        <member name="T:DayView.Api.Controllers.UsuariosController">
+            <summary>Perfil do usuário logado (UC2).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.UsuariosController.Obter">
+            <summary>Consulta o perfil (UC2.1).</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.UsuariosController.AlterarNome(DayView.Application.Dtos.AlterarPerfilRequest)">
+            <summary>Altera o nome ou apelido (UC2.2). O e-mail não pode ser alterado.</summary>
+        </member>
+        <member name="M:DayView.Api.Controllers.UsuariosController.Excluir(DayView.Application.Dtos.ExcluirPerfilRequest)">
+            <summary>Exclui o perfil e todos os quadros e atividades (UC2.3). Exige a senha.</summary>
+            <response code="204">Perfil excluído.</response>
+            <response code="400">Senha incorreta.</response>
+        </member>
+        <member name="M:DayView.Api.Extensoes.ControllerExtensoes.UsuarioId(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>Pega o id do usuário logado, que está dentro do token JWT.</summary>
+        </member>
+        <member name="T:DayView.Api.Middlewares.TratamentoErrosMiddleware">
+            <summary>
+            Captura qualquer erro da API e devolve uma resposta padronizada (ProblemDetails)
+            com mensagem amigável. Erros técnicos vão para o log de auditoria (RNF18, RNF19).
+            </summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>
