@@ -1,5 +1,5 @@
 # ☕ Day View
-Feito para ajudar qualquer pessoa — principalmente pré-adolescentes — a se organizar e a enxergar o caminho de cada tarefa.
+Feito para ajudar qualquer pessoa (principalmente pré-adolescentes) a se organizar e a enxergar o caminho de cada tarefa.
 
 ---
 
