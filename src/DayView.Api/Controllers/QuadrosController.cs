@@ -6,21 +6,34 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DayView.Api.Controllers;
 
-/// <summary>Quadros Kanban do usuário (UC4 e UC5).</summary>
+/// <summary>
+/// Gerencia os quadros Kanban do usuário autenticado.
+/// Permite listar, consultar, criar, renomear e excluir quadros,
+/// além de acompanhar o progresso das atividades.
+/// Casos de uso: UC4 e UC5.
+/// </summary>
 [ApiController]
 [Authorize]
 [Route("api/quadros")]
 [Produces("application/json")]
 public class QuadrosController : ControllerBase
 {
+    // Serviço responsável pelas operações e regras de negócio dos quadros.
     private readonly QuadroService _quadros;
 
+    /// <summary>
+    /// Recebe o serviço de quadros por injeção de dependência.
+    /// </summary>
     public QuadrosController(QuadroService quadros)
     {
         _quadros = quadros;
     }
 
-    /// <summary>Lista os quadros do usuário (UC4.1), do mais antigo para o mais novo.</summary>
+    /// <summary>
+    /// Lista os quadros do usuário autenticado,
+    /// do mais antigo para o mais recente.
+    /// Caso de uso: UC4.1.
+    /// </summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<QuadroResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> Listar()
@@ -28,8 +41,14 @@ public class QuadrosController : ControllerBase
         return Ok(await _quadros.ListarAsync(this.UsuarioId()));
     }
 
-    /// <summary>Mostra um quadro com as 5 colunas e suas atividades (UC5.1).</summary>
-    /// <response code="404">Quadro não existe ou é de outro usuário.</response>
+    /// <summary>
+    /// Consulta um quadro pelo seu identificador e retorna
+    /// suas cinco colunas Kanban com as respectivas atividades.
+    /// Caso de uso: UC5.1.
+    /// </summary>
+    /// <response code="404">
+    /// O quadro não existe ou não pertence ao usuário autenticado.
+    /// </response>
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(QuadroKanbanResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -38,7 +57,11 @@ public class QuadrosController : ControllerBase
         return Ok(await _quadros.ObterKanbanAsync(this.UsuarioId(), id));
     }
 
-    /// <summary>Resumo do progresso do quadro: atividades por coluna e % concluído (UC5.4).</summary>
+    /// <summary>
+    /// Retorna um resumo do progresso do quadro, incluindo
+    /// a quantidade de atividades por coluna e o percentual concluído.
+    /// Caso de uso: UC5.4.
+    /// </summary>
     [HttpGet("{id:guid}/progresso")]
     [ProducesResponseType(typeof(ProgressoResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -47,19 +70,31 @@ public class QuadrosController : ControllerBase
         return Ok(await _quadros.ObterProgressoAsync(this.UsuarioId(), id));
     }
 
-    /// <summary>Cria um quadro novo (UC4.2). O nome não pode se repetir.</summary>
-    /// <response code="409">Já existe um quadro com esse nome.</response>
+    /// <summary>
+    /// Cria um novo quadro para o usuário autenticado.
+    /// O nome deve ser único entre os quadros desse usuário.
+    /// Caso de uso: UC4.2.
+    /// </summary>
+    /// <response code="409">
+    /// Já existe um quadro com o nome informado.
+    /// </response>
     [HttpPost]
     [ProducesResponseType(typeof(QuadroResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Criar([FromBody] QuadroRequest req)
     {
+        // Cria o quadro e recebe os dados do registro criado.
         var quadro = await _quadros.CriarAsync(this.UsuarioId(), req);
+
+        // Retorna HTTP 201 e informa a rota para consultar o quadro criado.
         return CreatedAtAction(nameof(ObterKanban), new { id = quadro.Id }, quadro);
     }
 
-    /// <summary>Renomeia um quadro (UC4.3).</summary>
+    /// <summary>
+    /// Atualiza o nome de um quadro existente do usuário autenticado.
+    /// Caso de uso: UC4.3.
+    /// </summary>
     [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(QuadroResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -70,7 +105,12 @@ public class QuadrosController : ControllerBase
         return Ok(await _quadros.RenomearAsync(this.UsuarioId(), id, req));
     }
 
-    /// <summary>Exclui um quadro e todas as suas atividades (UC4.4). O último quadro não pode ser excluído.</summary>
+    /// <summary>
+    /// Exclui um quadro e todas as atividades associadas a ele.
+    /// O usuário deve manter pelo menos um quadro cadastrado,
+    /// portanto o último quadro não pode ser excluído.
+    /// Caso de uso: UC4.4.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -78,6 +118,8 @@ public class QuadrosController : ControllerBase
     public async Task<IActionResult> Excluir(Guid id)
     {
         await _quadros.ExcluirAsync(this.UsuarioId(), id);
+
+        // Retorna HTTP 204, indicando que a exclusão foi concluída sem conteúdo na resposta.
         return NoContent();
     }
 }
