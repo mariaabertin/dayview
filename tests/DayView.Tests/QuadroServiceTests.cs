@@ -5,7 +5,7 @@ namespace DayView.Tests;
 
 public class QuadroServiceTests
 {
-    [Fact] // RN15: nome de quadro não pode se repetir
+    [Fact] // RN15: nome de quadro não pode se repetir.
     public async Task Criar_ComNomeRepetido_DaConflito()
     {
         var f = new Fabrica();
@@ -16,7 +16,7 @@ public class QuadroServiceTests
             () => f.Quadros.CriarAsync(usuarioId, new QuadroRequest("escola")));
     }
 
-    [Fact] // RN17: o último quadro não pode ser excluído
+    [Fact] // RN17: o último quadro não pode ser excluído.
     public async Task Excluir_UltimoQuadro_DaErro()
     {
         var f = new Fabrica();
@@ -26,7 +26,7 @@ public class QuadroServiceTests
         await Assert.ThrowsAsync<ErroNegocioException>(() => f.Quadros.ExcluirAsync(usuarioId, quadros[0].Id));
     }
 
-    [Fact] // RN18: excluir o quadro apaga as atividades dele
+    [Fact] // RN18: excluir o quadro apaga as atividades dele.
     public async Task Excluir_QuadroComAtividades_ApagaAsAtividades()
     {
         var f = new Fabrica();
@@ -39,7 +39,7 @@ public class QuadroServiceTests
         Assert.Empty(await f.Atividades.ListarAsync(usuarioId, null));
     }
 
-    [Fact] // RN13: o Kanban sempre tem as 5 colunas fixas
+    [Fact] // RN13: o Kanban sempre tem as 5 colunas fixas.
     public async Task ObterKanban_TemAsCincoColunasNaOrdemCerta()
     {
         var f = new Fabrica();
@@ -52,7 +52,7 @@ public class QuadroServiceTests
         Assert.Equal(new[] { "A Fazer", "Iniciado", "Revisão", "Aguardo", "Feito" }, nomes);
     }
 
-    [Fact] // RN28: progresso = atividades em "Feito" / total
+    [Fact] // RN28: progresso = atividades em "Feito" / total.
     public async Task Progresso_CalculaOPercentualConcluido()
     {
         var f = new Fabrica();
