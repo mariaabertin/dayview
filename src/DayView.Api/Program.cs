@@ -8,6 +8,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
+
+// registros de injeção de dependenciass dos servicos nos repositorios, 
+//configuramos a autenticação jwt e montamos o pipeline 
+//1 tratramento de erro 2 arquivos estaticos da interface
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
