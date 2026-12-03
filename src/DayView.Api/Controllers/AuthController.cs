@@ -3,9 +3,13 @@ using DayView.Application.Servicos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
+
+
 namespace DayView.Api.Controllers;
 
 /// <summary>Cadastro, login e redefinição de senha (UC1).</summary>
+
+
 [ApiController]
 [Route("api/auth")]
 [Produces("application/json")]
@@ -38,6 +42,11 @@ public class AuthController : ControllerBase
     /// <response code="200">Login feito. Use o token no botão Authorize.</response>
     /// <response code="401">E-mail ou senha incorretos.</response>
     /// <response code="429">Login bloqueado temporariamente.</response>
+
+
+    //exemplo claro de como reconhecemos um endpoint no código
+    //Juntando os dois, temos o endpoint `POST /api/auth/login`
+    
     [HttpPost("login")]
     [AllowAnonymous]
     [ProducesResponseType(typeof(LoginResponse), StatusCodes.Status200OK)]
